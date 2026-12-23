@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="rw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a"><link rel="manifest" href="manifest.webmanifest">
+<title>ALPHA Business</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--bg:#f3f6fa;--white:#fff;--muted:#687789;--green:#16845b;--red:#b83232}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,Arial;background:var(--bg);color:#172536}
+header{background:var(--navy);color:white;padding:18px 16px;position:sticky;top:0;z-index:2}
+.head{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:auto}
+h1{margin:0;font-size:25px;letter-spacing:1px}header small{color:#c8d6e4}
+button,select,input{font:inherit}button{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;cursor:pointer}
+button.secondary{background:#e7edf4;color:#18334c}button.danger{background:var(--red)}
+main{max-width:900px;margin:16px auto;padding:0 12px 40px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}
+nav button{white-space:nowrap;background:#dfe8f1;color:#17344d}nav button.active{background:var(--navy);color:white}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card,.panel{background:white;border-radius:14px;padding:15px;box-shadow:0 2px 10px #10243a0c;margin-bottom:12px}
+.metric{font-size:23px;font-weight:750;margin-top:5px}.muted{color:var(--muted);font-size:13px}
+h2{font-size:19px;margin:4px 0 14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select{width:100%;padding:11px;border:1px solid #d4dde7;border-radius:9px;background:white;margin:5px 0 10px}
+label{font-size:13px;color:#42556a}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #edf0f4}th{color:#536579}
+.hidden{display:none}.pill{font-size:11px;background:#e5f4ed;color:#126b48;border-radius:30px;padding:4px 8px}
+.notice{background:#fff7df;border:1px solid #f0dfac;padding:11px;border-radius:10px;font-size:13px}
+footer{text-align:center;color:#7b8998;font-size:12px;padding:16px}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><h1>ALPHA</h1><small id="tagline">Gucunga ubucuruzi bwawe</small></div><button class="secondary" id="langBtn">EN</button></div></header>
+<main>
+<nav id="tabs"></nav>
+<section id="dashboard">
+<h2 data-i="overview">Incamake y'ubucuruzi</h2>
+<div class="cards">
+<div class="card"><div class="muted" data-i="sales">Amafaranga yagurishijwe</div><div class="metric" id="mSales">0 RWF</div></div>
+<div class="card"><div class="muted" data-i="profit">Inyungu ibarwa</div><div class="metric" id="mProfit">0 RWF</div></div>
+<div class="card"><div class="muted" data-i="items">Ibicuruzwa</div><div class="metric" id="mItems">0</div></div>
+<div class="card"><div class="muted" data-i="customers">Abakiriya</div><div class="metric" id="mCustomers">0</div></div>
+</div>
+<div class="notice" id="offlineNote">Offline: amakuru abikwa kuri iyi telefone. Ntiyoherezwa ku yindi telefone muri iyi verisiyo y'igerageza.</div>
+<div class="panel"><h2 data-i="lowStock">Ibicuruzwa biri hafi gushira</h2><div id="lowStockList" class="muted">Nta bicuruzwa birimo.</div></div>
+</section>
+<section id="products" class="hidden">
+<div class="panel"><h2 data-i="addProduct">Ongeramo igicuruzwa</h2>
+<div class="formgrid"><div><label data-i="productName">Izina</label><input id="pName"></div><div><label data-i="quantity">Umubare</label><input id="pQty" type="number" min="0"></div><div><label data-i="buyPrice">Igiciro waguriyeho</label><input id="pBuy" type="number" min="0"></div><div><label data-i="sellPrice">Igiciro cyo kugurisha</label><input id="pSell" type="number" min="0"></div></div><button id="addProductBtn" data-i="saveProduct">Bika igicuruzwa</button></div>
+<div class="panel"><h2 data-i="stock">Stock / Ibicuruzwa</h2><div id="productTable"></div></div>
+</section>
+<section id="customers" class="hidden">
+<div class="panel"><h2 data-i="addCustomer">Ongeramo umukiriya</h2><label data-i="customerName">Amazina</label><input id="cName"><label data-i="phone">Telefoni</label><input id="cPhone" inputmode="tel"><button id="addCustomerBtn" data-i="saveCustomer">Bika umukiriya</button></div>
+<div class="panel"><h2 data-i="customerList">Abakiriya</h2><div id="customerTable"></div></div>
+</section>
+<section id="sales" class="hidden">
+<div class="panel"><h2 data-i="recordSale">Andika igurisha</h2><label data-i="chooseProduct">Hitamo igicuruzwa</label><select id="saleProduct"></select><div class="formgrid"><div><label data-i="saleQty">Umubare wagurishije</label><input id="saleQty" type="number" min="1" value="1"></div><div><label data-i="paymentMethod">Uburyo bwo kwishyura</label><select id="saleMethod"><option>Cash</option><option>MoMo</option><option>Airtel Money</option><option>Bank</option><option>Credit</option></select></div></div><button id="addSaleBtn" data-i="saveSale">Emeza igurisha</button></div>
+<div class="panel"><h2 data-i="salesHistory">Amateka y'ibigurishwa</h2><div id="salesTable"></div></div>
+</section>
+<section id="payments" class="hidden">
+<div class="panel"><h2 data-i="recordPayment">Andika ubwishyu</h2><label data-i="payer">Uwishyuye</label><input id="payName"><div class="formgrid"><div><label data-i="amount">Amafaranga (RWF)</label><input id="payAmount" type="number" min="1"></div><div><label data-i="method">Uburyo</label><select id="payMethod"><option>Cash</option><option>MoMo</option><option>Airtel Money</option><option>Bank</option></select></div></div><button id="addPaymentBtn" data-i="savePayment">Bika ubwishyu</button></div>
+<div class="panel"><h2 data-i="paymentHistory">Amateka y'ubwishyu</h2><div id="paymentTable"></div></div>
+</section>
+<section id="reports" class="hidden">
+<div class="panel"><h2 data-i="reports">Raporo</h2><p><span data-i="totalSales">Igiteranyo cy'igurisha</span>: <b id="rSales">0 RWF</b></p><p><span data-i="estimatedProfit">Inyungu igereranijwe</span>: <b id="rProfit">0 RWF</b></p><p><span data-i="paymentsTotal">Ubwishyu bwanditswe</span>: <b id="rPayments">0 RWF</b></p><p class="muted" data-i="profitHelp">Inyungu ibarwa nk'igiciro cyo kugurisha ukuyemo igiciro waguriyeho. Ntibaramo ubukode n'andi mafaranga y'ikorwa.</p></div>
+<div class="panel"><h2 data-i="backup">Kubika kopi y'amakuru</h2><button id="exportBtn" data-i="downloadBackup">Kuramo kopi (JSON)</button><p class="muted" data-i="backupHelp">Bika kopi kenshi kugira ngo utazabura amakuru yawe.</p></div>
+</section>
+<footer>ALPHA • Offline-first prototype • v0.1</footer>
+</main>
+<script>
+const translations={
+rw:{tagline:"Gucunga ubucuruzi bwawe",overview:"Incamake y'ubucuruzi",sales:"Amafaranga yagurishijwe",profit:"Inyungu ibarwa",items:"Ibicuruzwa",customers:"Abakiriya",lowStock:"Ibicuruzwa biri hafi gushira",addProduct:"Ongeramo igicuruzwa",productName:"Izina",quantity:"Umubare",buyPrice:"Igiciro waguriyeho",sellPrice:"Igiciro cyo kugurisha",saveProduct:"Bika igicuruzwa",stock:"Stock / Ibicuruzwa",addCustomer:"Ongeramo umukiriya",customerName:"Amazina",phone:"Telefoni",saveCustomer:"Bika umukiriya",customerList:"Abakiriya",recordSale:"Andika igurisha",chooseProduct:"Hitamo igicuruzwa",saleQty:"Umubare wagurishije",paymentMethod:"Uburyo bwo kwishyura",saveSale:"Emeza igurisha",salesHistory:"Amateka y'ibigurishwa",recordPayment:"Andika ubwishyu",payer:"Uwishyuye",amount:"Amafaranga (RWF)",method:"Uburyo",savePayment:"Bika ubwishyu",paymentHistory:"Amateka y'ubwishyu",reports:"Raporo",totalSales:"Igiteranyo cy'igurisha",estimatedProfit:"Inyungu igereranijwe",paymentsTotal:"Ubwishyu bwanditswe",profitHelp:"Inyungu ibarwa nk'igiciro cyo kugurisha ukuyemo igiciro waguriyeho. Ntibaramo ubukode n'andi mafaranga y'ikorwa.",backup:"Kubika kopi y'amakuru",downloadBackup:"Kuramo kopi (JSON)",backupHelp:"Bika kopi kenshi kugira ngo utazabura amakuru yawe.",empty:"Nta makuru arimo.",name:"Izina",qty:"Umubare",price:"Igiciro",date:"Itariki",product:"Igicuruzwa",total:"Igiteranyo",action:"Igikorwa",delete:"Siba",tabs:["Incamake","Ibicuruzwa","Abakiriya","Kugurisha","Ubwishyu","Raporo"],low:"Biri munsi ya 5",saved:"Byabitswe neza",noStock:"Nta stock ihagije cyangwa nta gicuruzwa wahisemo."},
+en:{tagline:"Manage your business",overview:"Business overview",sales:"Sales revenue",profit:"Estimated profit",items:"Products",customers:"Customers",lowStock:"Low stock products",addProduct:"Add product",productName:"Product name",quantity:"Quantity",buyPrice:"Purchase price",sellPrice:"Selling price",saveProduct:"Save product",stock:"Inventory / Products",addCustomer:"Add customer",customerName:"Full name",phone:"Phone",saveCustomer:"Save customer",customerList:"Customers",recordSale:"Record a sale",chooseProduct:"Choose product",saleQty:"Quantity sold",paymentMethod:"Payment method",saveSale:"Confirm sale",salesHistory:"Sales history",recordPayment:"Record payment",payer:"Payer",amount:"Amount (RWF)",method:"Method",savePayment:"Save payment",paymentHistory:"Payment history",reports:"Reports",totalSales:"Total sales",estimatedProfit:"Estimated profit",paymentsTotal:"Recorded payments",profitHelp:"Profit is calculated as selling price minus purchase price. Rent and other operating costs are not included.",backup:"Back up your data",downloadBackup:"Download backup (JSON)",backupHelp:"Download backups regularly to protect your data.",empty:"No records yet.",name:"Name",qty:"Quantity",price:"Price",date:"Date",product:"Product",total:"Total",action:"Action",delete:"Delete",tabs:["Overview","Products","Customers","Sales","Payments","Reports"],low:"Below 5",saved:"Saved successfully",noStock:"Not enough stock or no product selected."}
+};
+let lang="rw",db=JSON.parse(localStorage.getItem("alpha_db")||'{"products":[],"customers":[],"sales":[],"payments":[]}');
+const $=id=>document.getElementById(id),money=n=>(Number(n)||0).toLocaleString()+" RWF";
+function save(){localStorage.setItem("alpha_db",JSON.stringify(db));render()}
+function tr(k){return translations[lang][k]||k}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const tabIds=["dashboard","products","customers","sales","payments","reports"];
+function showTab(id){tabIds.forEach(x=>$(x).classList.toggle("hidden",x!==id));[...$("tabs").children].forEach((b,i)=>b.classList.toggle("active",tabIds[i]===id))}
+function table(headers,rows){if(!rows.length)return `<p class="muted">${tr("empty")}</p>`;return `<div style="overflow:auto"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`}
+function render(){
+$("tabs").innerHTML=translations[lang].tabs.map((t,i)=>`<button class="${i===0?"active":""}" data-tab="${tabIds[i]}">${t}</button>`).join("");
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll("[data-i]").forEach(el=>el.textContent=tr(el.dataset.i));
+$("tagline").textContent=tr("tagline");$("langBtn").textContent=lang==="rw"?"EN":"RW";
+const sales=db.sales.reduce((a,s)=>a+s.total,0),profit=db.sales.reduce((a,s)=>a+s.profit,0),payments=db.payments.reduce((a,p)=>a+p.amount,0);
+$("mSales").textContent=money(sales);$("mProfit").textContent=money(profit);$("mItems").textContent=db.products.length;$("mCustomers").textContent=db.customers.length;
+$("rSales").textContent=money(sales);$("rProfit").textContent=money(profit);$("rPayments").textContent=money(payments);
+$("lowStockList").innerHTML=db.products.filter(p=>p.qty<5).map(p=>`${esc(p.name)} — ${p.qty}`).join("<br>")||tr("empty");
+$("productTable").innerHTML=table([tr("name"),tr("qty"),tr("buyPrice"),tr("price"),tr("action")],db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.qty}</td><td>${money(p.buy)}</td><td>${money(p.sell)}</td><td><button class="danger" onclick="removeItem('products',${p.id})">${tr("delete")}</button></td></tr>`));
+$("customerTable").innerHTML=table([tr("name"),tr("phone"),tr("action")],db.customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td><button class="danger" onclick="removeItem('customers',${c.id})">${tr("delete")}</button></td></tr>`));
+$("saleProduct").innerHTML=db.products.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.qty})</option>`).join("");
+$("salesTable").innerHTML=table([tr("date"),tr("product"),tr("qty"),tr("total")],db.sales.slice().reverse().map(s=>`<tr><td>${s.date}</td><td>${esc(s.name)}</td><td>${s.qty}</td><td>${money(s.total)}</td></tr>`));
+$("paymentTable").innerHTML=table([tr("date"),tr("payer"),tr("amount"),tr("method")],db.payments.slice().reverse().map(p=>`<tr><td>${p.date}</td><td>${esc(p.name)}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td></tr>`));
+}
+function removeItem(type,id){if(confirm(tr("delete")+"?")){db[type]=db[type].filter(x=>x.id!==id);save()}}
+$("langBtn").onclick=()=>{lang=lang==="rw"?"en":"rw";render()};
+$("addProductBtn").onclick=()=>{let name=$("pName").value.trim(),qty=+$("pQty").value,buy=+$("pBuy").value,sell=+$("pSell").value;if(!name||qty<0||buy<0||sell<0)return alert("Fill in all product details.");db.products.push({id:Date.now(),name,qty,buy,sell});["pName","pQty","pBuy","pSell"].forEach(x=>$(x).value="");save();alert(tr("saved"))};
+$("addCustomerBtn").onclick=()=>{let name=$("cName").value.trim(),phone=$("cPhone").value.trim();if(!name)return alert("Enter customer name.");db.customers.push({id:Date.now(),name,phone});$("cName").value=$("cPhone").value="";save();alert(tr("saved"))};
+$("addSaleBtn").onclick=()=>{let p=db.products.find(x=>x.id===+$("saleProduct").value),qty=+$("saleQty").value;if(!p||qty<1||p.qty<qty)return alert(tr("noStock"));let total=p.sell*qty,profit=(p.sell-p.buy)*qty;p.qty-=qty;db.sales.push({id:Date.now(),name:p.name,qty,total,profit,method:$("saleMethod").value,date:new Date().toLocaleString()});save();alert(tr("saved"))};
+$("addPaymentBtn").onclick=()=>{let name=$("payName").value.trim(),amount=+$("payAmount").value;if(!name||amount<=0)return alert("Enter payer and amount.");db.payments.push({id:Date.now(),name,amount,method:$("payMethod").value,date:new Date().toLocaleString()});$("payName").value=$("payAmount").value="";save();alert(tr("saved"))};
+$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alpha-backup.json";a.click();URL.revokeObjectURL(a.href)};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
